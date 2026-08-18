@@ -1,0 +1,9 @@
+services:
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      AUTH_SECRET: change-me-in-real-deployments
+      LLM_PROVIDER: mock
+    restart: unless-stopped
