@@ -1,15 +1,19 @@
-import { NextResponse } from "next/server";
 import { createSession } from "@/lib/auth/session";
 import { createUser } from "@/lib/auth/store";
 import { hashPassword } from "@/lib/auth/password";
+import { apiError, readJsonBody } from "@/lib/http";
 import { formatZodError, registerSchema } from "@/lib/validators";
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
-    const parsed = registerSchema.safeParse(body);
+    const body = await readJsonBody(request);
+    if (!body.ok) {
+      return apiError("Send name, email, and password as JSON", 400);
+    }
+
+    const parsed = registerSchema.safeParse(body.data);
     if (!parsed.success) {
-      return NextResponse.json({ error: formatZodError(parsed.error) }, { status: 400 });
+      return apiError(formatZodError(parsed.error), 400);
     }
 
     const user = await createUser({
@@ -22,11 +26,14 @@ export async function POST(request: Request) {
       email: user.email,
       name: user.name,
       plan: user.plan,
+      createdAt: user.createdAt,
+      generationsToday: user.generationsToday,
+      generationsDate: user.generationsDate,
     });
-    return NextResponse.json({ ok: true });
+    return Response.json({ ok: true });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Could not create the account";
     const status = message.includes("already exists") || message.includes("reserved") ? 409 : 500;
-    return NextResponse.json({ error: message }, { status });
+    return apiError(message, status);
   }
 }

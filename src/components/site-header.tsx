@@ -7,10 +7,10 @@ import type { PublicUser } from "@/lib/types";
 export function SiteHeader({ user }: { user: PublicUser | null }) {
   return (
     <header className="sticky top-0 z-40 border-b border-line/70 bg-paper/80 backdrop-blur-md">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 sm:px-6">
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
         <Logo />
         <nav className="hidden items-center gap-7 text-sm text-muted md:flex">
-          <Link href="/#features" className="hover:text-ink">
+          <Link href="/#about" className="hover:text-ink">
             Product
           </Link>
           <Link href="/#faq" className="hover:text-ink">
@@ -21,6 +21,9 @@ export function SiteHeader({ user }: { user: PublicUser | null }) {
           </Link>
         </nav>
         <div className="flex items-center gap-2">
+          <Link href="/pricing" className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "md:hidden")}>
+            Pricing
+          </Link>
           {user ? (
             <>
               <Link
@@ -38,7 +41,7 @@ export function SiteHeader({ user }: { user: PublicUser | null }) {
               <Link href="/login" className={cn(buttonVariants({ variant: "ghost", size: "sm" }))}>
                 Log in
               </Link>
-              <Link href="/register" className={cn(buttonVariants({ size: "sm" }))}>
+              <Link href="/register" className={cn(buttonVariants({ size: "sm" }), "hidden min-[380px]:inline-flex")}>
                 Get started
               </Link>
             </>

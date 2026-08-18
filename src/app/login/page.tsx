@@ -1,6 +1,10 @@
 import { AuthForm } from "@/components/auth-form";
 import { Logo } from "@/components/logo";
 import { Card } from "@/components/ui/card";
+import { safePath } from "@/lib/utils";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Log in" };
 
 export default async function LoginPage({
   searchParams,
@@ -17,7 +21,7 @@ export default async function LoginPage({
         <p className="mt-2 mb-6 text-sm text-muted">
           Use the demo account or log in with the email you registered.
         </p>
-        <AuthForm mode="login" nextPath={params.next || "/dashboard"} />
+        <AuthForm mode="login" nextPath={safePath(params.next)} />
       </Card>
     </main>
   );

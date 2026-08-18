@@ -21,6 +21,9 @@ export type SessionPayload = {
   email: string;
   name: string;
   plan: Plan;
+  createdAt?: string;
+  generationsToday?: number;
+  generationsDate?: string;
 };
 
 export type GenerateInput = {

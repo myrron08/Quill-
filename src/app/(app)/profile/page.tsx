@@ -6,6 +6,9 @@ import { buttonVariants } from "@/components/ui/button";
 import { getCurrentUser } from "@/lib/auth/session";
 import { FREE_DAILY_LIMIT } from "@/lib/constants";
 import { cn } from "@/lib/utils";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Profile" };
 
 export default async function ProfilePage() {
   const user = await getCurrentUser();

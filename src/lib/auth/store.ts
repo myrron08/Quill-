@@ -2,18 +2,20 @@ import { COOKIE_USERS, DEMO_ACCOUNT } from "@/lib/constants";
 import { decryptPayload, encryptPayload } from "@/lib/auth/crypto";
 import { getCookie, setCookie } from "@/lib/auth/cookies";
 import { todayKey } from "@/lib/utils";
-import type { Plan, PublicUser, UserRecord } from "@/lib/types";
+import type { PublicUser, UserRecord } from "@/lib/types";
 
-const DEMO_USER: UserRecord = {
-  id: "demo-user",
-  name: DEMO_ACCOUNT.name,
-  email: DEMO_ACCOUNT.email,
-  passwordHash: "demo",
-  plan: "pro",
-  createdAt: "2026-01-12T10:00:00.000Z",
-  generationsToday: 0,
-  generationsDate: todayKey(),
-};
+function getDemoUser(): UserRecord {
+  return {
+    id: "demo-user",
+    name: DEMO_ACCOUNT.name,
+    email: DEMO_ACCOUNT.email,
+    passwordHash: "demo",
+    plan: "pro",
+    createdAt: "2026-01-12T10:00:00.000Z",
+    generationsToday: 0,
+    generationsDate: todayKey(),
+  };
+}
 
 function toPublic(user: UserRecord): PublicUser {
   const { passwordHash, ...rest } = user;
@@ -38,7 +40,7 @@ export async function listUsers(): Promise<UserRecord[]> {
 }
 
 export async function persistUsers(users: UserRecord[]) {
-  const token = await encryptPayload({ users });
+  const token = await encryptPayload({ users: users.slice(-8) });
   await setCookie(COOKIE_USERS, token);
 }
 
@@ -46,7 +48,7 @@ export async function findUserByEmail(email: string) {
   const normalized = email.trim().toLowerCase();
   if (normalized === DEMO_ACCOUNT.email) {
     const users = await listUsers();
-    return users.find((user) => user.email === DEMO_ACCOUNT.email) ?? DEMO_USER;
+    return users.find((user) => user.email === DEMO_ACCOUNT.email) ?? getDemoUser();
   }
   const users = await listUsers();
   return users.find((user) => user.email === normalized);
@@ -123,8 +125,4 @@ export function canGenerate(user: UserRecord, dailyLimit: number) {
 
 export function toPublicUser(user: UserRecord): PublicUser {
   return toPublic(normalize(user));
-}
-
-export function asPublicPlan(plan: Plan): Plan {
-  return plan;
 }

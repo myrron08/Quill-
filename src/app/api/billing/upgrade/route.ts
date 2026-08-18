@@ -1,30 +1,21 @@
-import { NextResponse } from "next/server";
-import { createSession, readSession } from "@/lib/auth/session";
+import { createSession, readSession, userFromSession } from "@/lib/auth/session";
 import { findUserByEmail, saveUser } from "@/lib/auth/store";
+import { apiError } from "@/lib/http";
 
 export async function POST() {
   try {
     const session = await readSession();
     if (!session) {
-      return NextResponse.json({ error: "Please log in first" }, { status: 401 });
+      return apiError("Please log in first", 401);
     }
 
-    const user = await findUserByEmail(session.email);
-    if (!user) {
-      await createSession({
-        id: session.userId,
-        email: session.email,
-        name: session.name,
-        plan: "pro",
-      });
-      return NextResponse.json({ ok: true, plan: "pro" });
-    }
-
-    const updated = { ...user, plan: "pro" as const };
+    const stored = await findUserByEmail(session.email);
+    const current = stored ?? userFromSession(session);
+    const updated = { ...current, plan: "pro" as const };
     await saveUser(updated);
     await createSession(updated);
-    return NextResponse.json({ ok: true, plan: "pro" });
+    return Response.json({ ok: true, plan: "pro" });
   } catch {
-    return NextResponse.json({ error: "Checkout failed. Please try again." }, { status: 500 });
+    return apiError("Checkout failed. Please try again.", 500);
   }
 }

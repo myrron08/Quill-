@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { DEMO_ACCOUNT } from "@/lib/constants";
+import { readResponseJson, safePath } from "@/lib/utils";
 
 type Mode = "login" | "register";
 
@@ -29,11 +30,11 @@ export function AuthForm({ mode, nextPath = "/dashboard" }: { mode: Mode; nextPa
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const data = (await response.json()) as { error?: string };
+      const data = await readResponseJson<{ error?: string }>(response);
       if (!response.ok) {
-        throw new Error(data.error ?? "Something went wrong");
+        throw new Error(data?.error ?? "Something went wrong");
       }
-      router.push(nextPath);
+      router.push(safePath(nextPath));
       router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Request failed");

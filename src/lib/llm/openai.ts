@@ -55,8 +55,7 @@ export class OpenAIEmailGenerator implements EmailGenerator {
     });
 
     if (!response.ok) {
-      const detail = await response.text();
-      throw new Error(`OpenAI request failed (${response.status}): ${detail.slice(0, 180)}`);
+      throw new Error("The AI provider is unavailable right now");
     }
 
     const data = (await response.json()) as {
@@ -67,7 +66,12 @@ export class OpenAIEmailGenerator implements EmailGenerator {
       throw new Error("The model returned an empty response");
     }
 
-    const parsed = JSON.parse(content) as { subject?: string; body?: string };
+    let parsed: { subject?: string; body?: string };
+    try {
+      parsed = JSON.parse(content) as { subject?: string; body?: string };
+    } catch {
+      throw new Error("The model returned invalid JSON");
+    }
     if (!parsed.subject || !parsed.body) {
       throw new Error("The model response was missing subject or body");
     }

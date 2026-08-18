@@ -12,6 +12,7 @@ import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { FREE_DAILY_LIMIT, LENGTHS, TONES } from "@/lib/constants";
+import { readResponseJson } from "@/lib/utils";
 import type { GeneratedEmail, PublicUser } from "@/lib/types";
 
 type HistoryItem = GeneratedEmail & { topic: string; createdAt: string };
@@ -60,16 +61,16 @@ export function GeneratorForm({ user }: { user: PublicUser }) {
           extra: data.extra || undefined,
         }),
       });
-      const json = (await response.json()) as {
+      const json = await readResponseJson<{
         error?: string;
-        remaining?: number;
+        remaining?: number | null;
         result?: GeneratedEmail;
-      };
-      if (!response.ok || !json.result) {
-        throw new Error(json.error ?? "Generation failed");
+      }>(response);
+      if (!json || !response.ok || !json.result) {
+        throw new Error(json?.error ?? "Generation failed");
       }
       setResult(json.result);
-      if (typeof json.remaining === "number") setRemaining(json.remaining);
+      if ("remaining" in json) setRemaining(json.remaining ?? null);
       const item: HistoryItem = {
         ...json.result,
         topic: String(data.topic),
@@ -77,7 +78,11 @@ export function GeneratorForm({ user }: { user: PublicUser }) {
       };
       const next = [item, ...history].slice(0, 8);
       setHistory(next);
-      localStorage.setItem(HISTORY_KEY, JSON.stringify(next));
+      try {
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(next));
+      } catch {
+        // Private browsing can block storage; the current session still works.
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not generate the email");
     } finally {
@@ -86,9 +91,13 @@ export function GeneratorForm({ user }: { user: PublicUser }) {
   }
 
   async function copy(kind: "subject" | "body", value: string) {
-    await navigator.clipboard.writeText(value);
-    setCopied(kind);
-    window.setTimeout(() => setCopied(null), 1400);
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopied(kind);
+      window.setTimeout(() => setCopied(null), 1400);
+    } catch {
+      setError("Could not copy. Select the text and copy it manually.");
+    }
   }
 
   const usageLabel = useMemo(() => {

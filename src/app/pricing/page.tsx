@@ -6,6 +6,9 @@ import { Card } from "@/components/ui/card";
 import { buttonVariants } from "@/components/ui/button";
 import { getCurrentUser } from "@/lib/auth/session";
 import { cn } from "@/lib/utils";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Pricing" };
 
 const freePerks = ["5 emails per day", "All tones and lengths", "Draft history in the browser", "Mock or OpenAI backend"];
 const proPerks = ["Unlimited generations", "Priority-feeling checkout flow", "Pro badge on profile", "Same swap-ready model layer"];

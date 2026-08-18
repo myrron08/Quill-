@@ -20,4 +20,9 @@ describe("createEmailGenerator", () => {
     delete process.env.OPENAI_API_KEY;
     expect(() => createEmailGenerator()).toThrow(/OPENAI_API_KEY/);
   });
+
+  it("throws on an unknown provider", () => {
+    process.env.LLM_PROVIDER = "gemini";
+    expect(() => createEmailGenerator()).toThrow(/Unknown LLM_PROVIDER/);
+  });
 });

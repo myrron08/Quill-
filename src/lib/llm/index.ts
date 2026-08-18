@@ -3,7 +3,11 @@ import { OpenAIEmailGenerator } from "@/lib/llm/openai";
 import type { EmailGenerator } from "@/lib/llm/types";
 
 export function createEmailGenerator(): EmailGenerator {
-  const provider = process.env.LLM_PROVIDER ?? "mock";
+  const provider = (process.env.LLM_PROVIDER ?? "mock").toLowerCase();
+
+  if (provider === "mock" || provider === "") {
+    return new MockEmailGenerator();
+  }
 
   if (provider === "openai") {
     if (!process.env.OPENAI_API_KEY) {
@@ -14,7 +18,7 @@ export function createEmailGenerator(): EmailGenerator {
     return new OpenAIEmailGenerator();
   }
 
-  return new MockEmailGenerator();
+  throw new Error(`Unknown LLM_PROVIDER "${provider}". Use mock or openai.`);
 }
 
 export type { EmailGenerator } from "@/lib/llm/types";

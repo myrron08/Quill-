@@ -12,3 +12,20 @@ export function todayKey(date = new Date()) {
 export function sleep(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
+
+export function safePath(path: string | undefined, fallback = "/dashboard") {
+  if (!path) return fallback;
+  if (!path.startsWith("/")) return fallback;
+  if (path.startsWith("//") || path.startsWith("/\\")) return fallback;
+  if (path.includes("://") || path.includes("\\")) return fallback;
+  return path;
+}
+
+export async function readResponseJson<T>(response: Response): Promise<T | null> {
+  try {
+    return (await response.json()) as T;
+  } catch {
+    return null;
+  }
+}
+

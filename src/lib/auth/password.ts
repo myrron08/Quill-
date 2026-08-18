@@ -25,7 +25,7 @@ async function derive(password: string, salt: Uint8Array) {
   return crypto.subtle.deriveBits(
     {
       name: "PBKDF2",
-      salt: salt.buffer as ArrayBuffer,
+      salt: salt as BufferSource,
       iterations: 100_000,
       hash: "SHA-256",
     },

@@ -2,8 +2,9 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { COOKIE_SESSION } from "@/lib/constants";
 import { verifyToken } from "@/lib/auth/crypto";
+import { safePath } from "@/lib/utils";
 
-const PROTECTED = ["/dashboard", "/profile"];
+const PROTECTED = ["/dashboard", "/profile", "/pricing/checkout"];
 const AUTH_PAGES = ["/login", "/register"];
 
 export async function proxy(request: NextRequest) {
@@ -23,7 +24,7 @@ export async function proxy(request: NextRequest) {
   if (PROTECTED.some((path) => pathname === path || pathname.startsWith(`${path}/`))) {
     if (!authenticated) {
       const loginUrl = new URL("/login", request.url);
-      loginUrl.searchParams.set("next", pathname);
+      loginUrl.searchParams.set("next", safePath(pathname));
       return NextResponse.redirect(loginUrl);
     }
   }
@@ -36,5 +37,13 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/profile/:path*", "/login", "/register"],
+  matcher: [
+    "/dashboard",
+    "/dashboard/:path*",
+    "/profile",
+    "/profile/:path*",
+    "/pricing/checkout",
+    "/login",
+    "/register",
+  ],
 };

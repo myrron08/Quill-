@@ -7,7 +7,9 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import Link from "next/link";
 import { Logo } from "@/components/logo";
+import { readResponseJson } from "@/lib/utils";
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -38,8 +40,8 @@ export default function CheckoutPage() {
     setPending(true);
     try {
       const response = await fetch("/api/billing/upgrade", { method: "POST" });
-      const data = (await response.json()) as { error?: string };
-      if (!response.ok) throw new Error(data.error ?? "Payment failed");
+      const data = await readResponseJson<{ error?: string }>(response);
+      if (!response.ok) throw new Error(data?.error ?? "Payment failed");
       router.push("/pricing?upgraded=1");
       router.refresh();
     } catch (err) {
@@ -77,6 +79,11 @@ export default function CheckoutPage() {
           <Button type="submit" className="w-full" variant="copper" disabled={pending}>
             {pending ? "Confirming…" : "Pay $12 and upgrade"}
           </Button>
+          <p className="text-center text-sm text-muted">
+            <Link href="/pricing" className="underline">
+              Back to pricing
+            </Link>
+          </p>
         </form>
       </Card>
     </main>
