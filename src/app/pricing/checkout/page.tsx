@@ -55,7 +55,7 @@ export default function CheckoutPage() {
     <main className="mx-auto flex min-h-screen w-full max-w-lg flex-col justify-center px-4 py-12">
       <Logo className="mb-8 justify-center" />
       <Card className="p-6 sm:p-8">
-        <p className="text-xs tracking-[0.18em] text-muted uppercase">Mock Stripe checkout</p>
+        <p className="text-xs tracking-[0.18em] text-muted uppercase">Test checkout</p>
         <h1 className="mt-2 font-serif text-4xl text-ink">Upgrade to Pro</h1>
         <p className="mt-2 mb-6 text-sm text-muted">
           Nothing is charged. Use <span className="text-ink">4242 4242 4242 4242</span> to complete the flow.

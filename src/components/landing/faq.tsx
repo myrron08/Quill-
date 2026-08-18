@@ -1,23 +1,23 @@
 const faqs = [
   {
     q: "Do I need an OpenAI key?",
-    a: "No. The app ships with a mock generator that still respects topic, tone, length, and language. Set LLM_PROVIDER=openai and OPENAI_API_KEY when you want a live model.",
+    a: "No. You can generate emails right after sign-up. If you later add your own key, the app can use a live model instead.",
   },
   {
-    q: "Where are accounts stored?",
-    a: "For this MVP, users live in encrypted httpOnly cookies so the demo works on Vercel without a database. The auth module is isolated, so swapping in Supabase or Auth.js is a store change, not a rewrite.",
+    q: "Is this free?",
+    a: "Yes, with 5 emails per day. Pro removes that limit.",
   },
   {
-    q: "What is included in Premium?",
-    a: "Pro removes the daily generation cap and is meant for people who write mail all day. Checkout is a realistic UI flow; Stripe is intentionally left as a one-file integration later.",
+    q: "What do I get with Pro?",
+    a: "Unlimited drafts and a Pro badge on your profile. Checkout is a demo flow — nothing is charged.",
   },
   {
-    q: "Can I use it on my phone?",
-    a: "Yes. The landing page, auth screens, dashboard, pricing, and profile are laid out for mobile, tablet, and desktop.",
+    q: "Does it work on a phone?",
+    a: "Yes. Layouts are made for phone, tablet, and desktop.",
   },
   {
-    q: "Is the copy saved?",
-    a: "Generated emails are kept in your browser history on the dashboard so you can copy them later. They are not uploaded to a database in this MVP.",
+    q: "Where are my drafts?",
+    a: "Recent ones stay in this browser on the dashboard. They are not stored on a server.",
   },
 ];
 
@@ -26,7 +26,7 @@ export function Faq() {
     <section id="faq" className="scroll-mt-24 px-4 py-16 sm:px-6">
       <div className="mx-auto max-w-3xl">
         <p className="text-xs tracking-[0.2em] text-copper uppercase">FAQ</p>
-        <h2 className="mt-3 font-serif text-4xl text-ink sm:text-5xl">Answers before you sign up.</h2>
+        <h2 className="mt-3 font-serif text-4xl text-ink sm:text-5xl">Quick answers</h2>
         <div className="mt-8 divide-y divide-line rounded-[28px] border border-line bg-white/60">
           {faqs.map((item) => (
             <details key={item.q} className="group px-5 py-4 sm:px-6">

@@ -26,7 +26,7 @@ export function AppNav({ user }: { user: PublicUser }) {
         <Logo />
         <nav className="flex items-center gap-1 text-sm">
           <Link href="/dashboard" className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "px-3")}>
-            Desk
+            Dashboard
           </Link>
           <Link href="/pricing" className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "hidden sm:inline-flex")}>
             Upgrade

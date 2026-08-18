@@ -11,8 +11,8 @@ export default function ErrorPage({
 }) {
   return (
     <ErrorScreen
-      title="This page hit a snag"
-      message={error.message || "An unexpected error occurred. You can try again without leaving Quill."}
+      title="Something broke"
+      message={error.message || "Try again."}
       onRetry={retry}
     />
   );

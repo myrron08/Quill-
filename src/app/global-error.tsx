@@ -15,7 +15,7 @@ export default function GlobalError({
       <body className="min-h-screen bg-paper text-ink">
         <ErrorScreen
           title="Quill could not load"
-          message={error.message || "A top-level error stopped the app. Retry to recover."}
+          message={error.message || "Try again. If it keeps happening, refresh the page."}
           onRetry={retry}
         />
       </body>

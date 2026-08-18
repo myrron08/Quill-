@@ -1,55 +1,46 @@
 # AI Development Report
 
-Проект собран как AI-first MVP: агент в Cursor писал код, проверял Next.js 16 docs в `node_modules/next/dist/docs/`, прогонял тесты и готовил деплой.
+Писал проект в Cursor. Ниже — чем пользовался, как шёл и какие промпты были главными.
 
-## Инструменты и модели
+## Чем пользовался
 
-- **Cursor** — основная среда разработки (Agent mode).
-- **Модель ассистента:** Cursor Auto / Composer — планирование, каркас, UI, auth, LLM-слой, тесты, Docker/CI, README.
-- **create-next-app@16** — стартовый шаблон App Router + Tailwind v4.
-- **Документация Next.js 16** из пакета (`proxy.ts` вместо `middleware.ts`, async `cookies()`, `error.tsx` с `retry`).
-- Живой LLM в продукте **не вызывался**: генерация писем идёт через `MockEmailGenerator`, с точкой замены на OpenAI.
+- Cursor (агент в чате) — почти весь код, правки, тесты, Docker, деплой.
+- create-next-app 16 — стартовый шаблон.
+- Документация Next.js 16 из `node_modules/next/dist/docs/` (`proxy.ts` вместо middleware, `cookies()` async).
+- В самом продукте живую модель не дёргал: стоит mock, OpenAI подключается через `LLM_PROVIDER`.
 
-## Как строился процесс
+## Как делал
 
-1. Разобрать бриф на обязательные экраны и «плюсы» (Docker, CI, тесты, архитектура, UI).
-2. Выбрать стек, который деплоится на Vercel без платных ключей.
-3. Сначала контракты: `EmailGenerator`, Zod-схемы, cookie-auth.
-4. Затем UI: лендинг → auth → dashboard → pricing/profile.
-5. Защита маршрутов через Next.js 16 `proxy.ts`.
-6. Тесты на hashing, mock-генератор, фабрику провайдеров и валидацию.
-7. Обвязка: Dockerfile, GitHub Actions, отчёт, публикация.
+Сначала обязательные экраны из ТЗ, потом «плюсы»: тесты, Docker, CI, нормальный UI.
 
-Решения принимались в пользу **рабочего демо для ревьюера**: демо-аккаунт, mock-LLM, checkout без Stripe, двуязычный mock (EN/RU).
+Auth сделал на cookie + JWT, чтобы задеплоить на Vercel без базы. Генерацию вынес в отдельный слой, чтобы mock можно было заменить на OpenAI одной переменной. Stripe не подключал — в ТЗ это не требовалось, хватило checkout с тестовой картой.
 
-## Важные промпты (16)
+## Промпты
 
-Ниже — промпты, которыми фактически направлялась работа (сжатые формулировки; в чате они звучали как бриф + уточнения).
+1. Собрать MVP генератора писем по ТЗ: лендинг, auth, кабинет, mock LLM, pricing, профиль, ошибки, адаптив, деплой.
+2. Next.js App Router, TypeScript, Tailwind, UI как у shadcn. Не делать фиолетовый «AI лендинг».
+3. Смотреть docs Next 16: proxy, async cookies, retry в error boundary.
+4. Регистрация, вход, выход. Без Supabase. Чтобы жило на Vercel. Демо-аккаунт обязателен.
+5. Сессия — JWT в httpOnly cookie. Пароли через PBKDF2.
+6. Интерфейс `EmailGenerator`, mock и OpenAI переключаются через `LLM_PROVIDER`.
+7. Mock учитывает тему, тон, длину и пишет по-русски, если тема на русском.
+8. В кабинете: тема, тон, длина, Generate, результат, копирование, история.
+9. Pricing с Upgrade и красивым checkout без настоящего Stripe.
+10. Free: 5 писем в день. Pro без лимита. Лимит показывать в UI, не белым экраном.
+11. Спокойный UI: бумага, зелёный, медь, serif + sans, лёгкие анимации.
+12. Тесты на пароли, mock, фабрику и валидацию.
+13. Dockerfile, docker-compose, GitHub Actions.
+14. README простым языком: запуск, стек, структура, почему так.
+15. Этот отчёт: инструменты, процесс, 10–20 промптов, что бы доделал.
+16. Задеплоить и дать живой URL. Проверить демо-логин.
+17. Пройтись по ТЗ ещё раз, закрыть дырки, убрать канцелярит с лендинга.
 
-1. «Собери MVP AI Email Generator по ТЗ: лендинг, auth, dashboard, mock LLM со сменой провайдера, pricing, profile, errors, responsive, deploy.»
-2. «Используй Next.js App Router, TypeScript, Tailwind и компоненты в духе shadcn/ui. Не делай generic purple AI-лендинг.»
-3. «Сверься с docs Next.js 16: middleware переименован в proxy, cookies() async, error boundary использует retry.»
-4. «Auth: регистрация, вход, выход. Без Supabase. Пусть работает на Vercel. Демо-аккаунт обязателен.»
-5. «Сессии — signed JWT в httpOnly cookie. Пароли — PBKDF2 через Web Crypto.»
-6. «Спроектируй `EmailGenerator` так, чтобы mock и OpenAI подменялись одной переменной `LLM_PROVIDER`.»
-7. «Mock должен учитывать topic, tone, length и писать по-русски, если тема на русском.»
-8. «Dashboard: тема, тон, длина, Generate, результат. Добавь copy, history, optional recipient/context.»
-9. «Pricing с кнопкой Upgrade и красивым mock-checkout, без реальной интеграции Stripe.»
-10. «Free: 5 писем в день. Pro: без лимита. Ошибку лимита показывай в UI, не белым экраном.»
-11. «Сделай editorial UI: бумага, sage, copper, Instrument Serif + Geist, анимации fade/float.»
-12. «Покрой password, mock generator, factory и zod-схемы Vitest-тестами.»
-13. «Добавь Dockerfile (standalone), docker-compose и GitHub Actions: typecheck, lint, test, build.»
-14. «Напиши README по-русски: запуск, стек, структура, решения, сценарий проверки.»
-15. «Собери AI Development Report: инструменты, процесс, 10–20 промптов, что улучшить при большем сроке.»
-16. «Задеплой и дай публичный GitHub + живой URL. Проверь, что демо-логин работает.»
+## Если было бы больше времени
 
-## Что улучшил бы при большем сроке
-
-- Postgres/Supabase вместо cookie-store, чтобы аккаунты жили между браузерами.
-- Настоящий Stripe Checkout + Customer Portal.
-- E2E (Playwright) на login → generate → upgrade.
-- Сохранение черновиков на сервере, шаблоны и «переписать короче».
-- Streaming ответа модели и выбор провайдера в UI для админа.
-- i18n интерфейса (сейчас UI на английском, письма — EN/RU).
-- Наблюдаемость: Sentry, логи провайдера, rate limit по IP.
-- Тонкая настройка голоса («пиши как я») по примерам писем пользователя.
+- Нормальная база вместо cookie.
+- Настоящий Stripe.
+- Playwright на логин → генерация → upgrade.
+- Черновики на сервере.
+- Стриминг ответа модели.
+- Русский интерфейс.
+- Sentry и лимиты по IP.

@@ -8,7 +8,7 @@ export function SiteFooter() {
         <div>
           <Logo />
           <p className="mt-3 max-w-sm text-sm text-muted">
-            An AI email generator with a swap-ready model layer. Mock by default, OpenAI when you want it.
+            Drafts for follow-ups, intros, and the emails you keep putting off.
           </p>
         </div>
         <div className="flex gap-6 text-sm text-muted">

@@ -2,7 +2,7 @@ const steps = [
   {
     n: "01",
     title: "Describe the email",
-    text: "A topic is enough. Add a recipient or extra context if you want tighter copy.",
+    text: "A topic is enough. Recipient and extra notes are optional.",
   },
   {
     n: "02",

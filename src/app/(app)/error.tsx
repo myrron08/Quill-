@@ -11,8 +11,8 @@ export default function AppError({
 }) {
   return (
     <ErrorScreen
-      title="This screen hit a snag"
-      message={error.message || "You can retry without losing your account."}
+      title="Something broke"
+      message={error.message || "Try again. Your account is fine."}
       onRetry={retry}
     />
   );

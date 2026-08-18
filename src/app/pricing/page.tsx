@@ -10,8 +10,8 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = { title: "Pricing" };
 
-const freePerks = ["5 emails per day", "All tones and lengths", "Draft history in the browser", "Mock or OpenAI backend"];
-const proPerks = ["Unlimited generations", "Priority-feeling checkout flow", "Pro badge on profile", "Same swap-ready model layer"];
+const freePerks = ["5 emails per day", "All tones and lengths", "Copy subject and body", "Draft history in the browser"];
+const proPerks = ["Unlimited emails", "No daily cap", "Pro badge on your profile", "Same editor as Free"];
 
 export default async function PricingPage({
   searchParams,
@@ -32,9 +32,9 @@ export default async function PricingPage({
           </p>
         ) : null}
         <p className="text-xs tracking-[0.2em] text-copper uppercase">Pricing</p>
-        <h1 className="mt-3 max-w-2xl font-serif text-5xl text-ink">Simple plans for people who write a lot of mail.</h1>
+        <h1 className="mt-3 max-w-2xl font-serif text-5xl text-ink">Free to try. Pro if you write a lot.</h1>
         <p className="mt-4 max-w-xl text-muted">
-          Stripe is not required for this MVP. Upgrade still runs a realistic checkout so the premium path is obvious.
+          Upgrade uses a test card. Nothing is billed.
         </p>
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           <Card className="p-7">
@@ -67,7 +67,7 @@ export default async function PricingPage({
             </ul>
             {isPro ? (
               <Link href="/dashboard" className={cn(buttonVariants(), "mt-8 w-full")}>
-                You are Pro — write now
+                Open dashboard
               </Link>
             ) : (
               <Link

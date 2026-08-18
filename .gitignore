@@ -41,3 +41,8 @@ next-env.d.ts
 
 # docker
 data/
+
+# next.js agent stubs
+AGENTS.md
+CLAUDE.md
+

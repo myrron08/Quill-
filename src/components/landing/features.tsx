@@ -1,35 +1,35 @@
-import { Feather, Languages, Lock, Shuffle, Sparkles, Timer } from "lucide-react";
+import { Clock3, Globe, Lock, Sparkles, Wallet, Zap } from "lucide-react";
 
 const features = [
   {
     icon: Sparkles,
-    title: "Voice, not boilerplate",
-    text: "Tone controls keep the email human. No generic 'I hope this email finds you well' unless you ask for it.",
+    title: "Sounds like a person",
+    text: "Pick a tone so the draft isn't the same generic email every time.",
   },
   {
-    icon: Timer,
-    title: "Built for speed",
-    text: "From topic to copy in a few seconds. History stays in your browser so you can reuse a draft.",
+    icon: Zap,
+    title: "Ready in seconds",
+    text: "Topic in, subject and body out. Copy and send from whatever inbox you use.",
   },
   {
-    icon: Shuffle,
-    title: "Swap-ready AI layer",
-    text: "Mock by default. Point LLM_PROVIDER at openai when you have a key. The UI does not change.",
+    icon: Globe,
+    title: "English or Russian",
+    text: "Write the topic in the language you need. The draft follows it.",
   },
   {
-    icon: Languages,
-    title: "English and Russian",
-    text: "Write the topic in either language. The generator follows the language you started with.",
+    icon: Clock3,
+    title: "Keeps recent drafts",
+    text: "Last emails stay on this device so you can open them again.",
   },
   {
     icon: Lock,
-    title: "Accounts that just work",
-    text: "Register, log in, log out. Sessions are signed cookies. A demo account is ready for reviewers.",
+    title: "Your own account",
+    text: "Sign up, log in, log out. That's it.",
   },
   {
-    icon: Feather,
-    title: "Premium without Stripe lock-in",
-    text: "Free plan has a daily cap. Upgrade is a polished checkout flow you can later wire to Stripe.",
+    icon: Wallet,
+    title: "Free, then Pro if you need it",
+    text: "Five drafts a day on Free. Upgrade when that isn't enough.",
   },
 ];
 
@@ -39,7 +39,7 @@ export function Features() {
       <div className="mx-auto max-w-6xl">
         <p className="text-xs tracking-[0.2em] text-copper uppercase">Why Quill</p>
         <h2 className="mt-3 max-w-2xl font-serif text-4xl text-ink sm:text-5xl">
-          A small product with grown-up architecture.
+          Less time writing. Same email, actually sent.
         </h2>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((feature) => (

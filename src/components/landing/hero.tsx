@@ -15,8 +15,8 @@ export function Hero() {
             Write the email. Keep your voice.
           </h1>
           <p className="mt-5 max-w-lg text-lg leading-8 text-muted">
-            Quill turns a topic, a tone, and a length into a ready-to-send email.
-            Start in mock mode, then switch the model with one environment variable.
+            Topic, tone, length — and a draft you can paste into Gmail or Outlook.
+            No credit card. Takes about a minute to start.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link href="/register" className={cn(buttonVariants({ size: "lg" }))}>
