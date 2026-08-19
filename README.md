@@ -3,7 +3,7 @@
 AI-генератор писем. Сделал как MVP: лендинг, регистрация, личный кабинет, генерация текста, тарифы и профиль.
 
 Демо: `demo@quill.app` / `demo1234`  
-Сайт: https://quill-ai-email.vercel.app
+Сайт: https://quill-tau-nine.vercel.app
 
 ## Как запустить
 
